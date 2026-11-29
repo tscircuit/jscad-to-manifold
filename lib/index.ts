@@ -214,7 +214,7 @@ export function jscadToManifold<S extends SolidLike<S>, C extends CrossSectionLi
         if (angle <= 0 || angle > 2*Math.PI) throw new Error("Revolve angle must be in (0, 2π]")
         const start = finite(op.options.startAngle ?? 0, "startAngle")
         const profile = requireSection(evaluate(op.shape))
-        if (profile.bounds().min[0] < 0) throw new Error("Revolve profile must lie in x >= 0")
+        if (profile.bounds().min[0] < -1e-6) throw new Error("Revolve profile must lie in x >= 0")
         const result = solid(profile.revolve(Math.max(4, Math.ceil(segments(op.options.segments ?? 12) * angle / (2*Math.PI))), degrees(angle)))
         return start ? solid(requireSolid(result).rotate([0, 0, degrees(start)])) : result
       }

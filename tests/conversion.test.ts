@@ -123,3 +123,14 @@ test("input remains unchanged; invalid open meshes and missing injection fail", 
   expect(()=>jscadToManifold(tree,{} as never)).toThrow("initialized")
   expect(()=>convert(p.extrusions.extrudeRotate({},p.primitives.rectangle({size:[2,2]})))).toThrow("x >= 0")
 })
+
+test("extrudeRotate accepts rotated 2D profile touching the z-axis", () => {
+  const tree = p.extrusions.extrudeRotate(
+    { segments: 32 },
+    p.transforms.rotateZ(
+      Math.PI / 6,
+      p.primitives.polygon({ points: [[Math.sqrt(3), 3], [4, 0], [4, 3]] }),
+    ),
+  )
+  check(tree)
+})
